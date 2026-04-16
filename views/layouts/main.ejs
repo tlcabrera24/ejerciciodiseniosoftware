@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= title %> | <%= appName %></title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <%- style %>
+</head>
+<body>
+
+  <!-- ── Navbar ─────────────────────────────────── -->
+  <nav class="navbar">
+    <div class="container navbar__inner">
+      <a href="/productos" class="navbar__brand">
+        <span class="navbar__icon">📦</span>
+        <%= appName %>
+      </a>
+      <ul class="navbar__links">
+        <li>
+          <a href="/productos" class="<%= currentPath === '/productos' ? 'active' : '' %>">
+            Productos
+          </a>
+        </li>
+        <li>
+          <a href="/productos/nuevo" class="btn btn--sm btn--primary">
+            + Nuevo
+          </a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ── Contenido principal ────────────────────── -->
+  <main class="main">
+    <div class="container">
+
+      <!-- Flash global (redireccionamiento) -->
+      <% if (locals.flash && locals.flash.tipo) { %>
+        <div class="alert alert--<%= locals.flash.tipo %>">
+          <%= locals.flash.texto || locals.flash.mensajes?.join(', ') %>
+        </div>
+      <% } %>
+
+      <%- body %>
+    </div>
+  </main>
+
+  <!-- ── Footer ─────────────────────────────────── -->
+  <footer class="footer">
+    <div class="container">
+      <p>
+        <%= appName %> &copy; <%= new Date().getFullYear() %> &mdash;
+        Express.js + EJS | Arquitectura MVC + Repository Pattern + SOLID
+      </p>
+    </div>
+  </footer>
+
+  <script src="/js/main.js"></script>
+  <%- script %>
+</body>
+</html>

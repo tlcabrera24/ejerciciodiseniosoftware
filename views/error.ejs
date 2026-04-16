@@ -1,0 +1,23 @@
+<%# views/error.ejs - Página de error %>
+
+<div class="error-page">
+  <div class="error-page__code"><%= statusCode %></div>
+  <h1 class="error-page__title">
+    <% if (statusCode === 404) { %>Página no encontrada
+    <% } else if (statusCode === 400) { %>Solicitud inválida
+    <% } else { %>Error del servidor<% } %>
+  </h1>
+  <p class="error-page__msg"><%= message %></p>
+
+  <% if (locals.stack) { %>
+    <details class="error-page__stack">
+      <summary>Stack trace (solo en desarrollo)</summary>
+      <pre><%= stack %></pre>
+    </details>
+  <% } %>
+
+  <div class="error-page__actions">
+    <a href="/productos" class="btn btn--primary">🏠 Ir al Inicio</a>
+    <button onclick="history.back()" class="btn btn--ghost">← Volver</button>
+  </div>
+</div>

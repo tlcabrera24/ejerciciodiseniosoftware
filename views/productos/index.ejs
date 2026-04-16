@@ -1,0 +1,94 @@
+<%# views/productos/index.ejs - Listado de productos %>
+
+<!-- Stats ───────────────────────────────────────── -->
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Productos</h1>
+    <p class="page-subtitle">Gestión de inventario</p>
+  </div>
+  <a href="/productos/nuevo" class="btn btn--primary">+ Nuevo Producto</a>
+</div>
+
+<!-- Tarjetas de estadísticas -->
+<div class="stats-grid">
+  <div class="stat-card">
+    <span class="stat-card__icon">📦</span>
+    <div>
+      <p class="stat-card__label">Total Productos</p>
+      <p class="stat-card__value"><%= stats.total %></p>
+    </div>
+  </div>
+  <div class="stat-card">
+    <span class="stat-card__icon">🏷️</span>
+    <div>
+      <p class="stat-card__label">Categorías</p>
+      <p class="stat-card__value"><%= stats.categorias %></p>
+    </div>
+  </div>
+  <div class="stat-card">
+    <span class="stat-card__icon">💰</span>
+    <div>
+      <p class="stat-card__label">Valor en Inventario</p>
+      <p class="stat-card__value">$<%= Number(stats.valorTotal).toLocaleString('es-MX') %></p>
+    </div>
+  </div>
+</div>
+
+<!-- Tabla de productos ───────────────────────────── -->
+<% if (productos.length === 0) { %>
+  <div class="empty-state">
+    <p class="empty-state__icon">🗃️</p>
+    <h2>Sin productos</h2>
+    <p>No hay productos registrados todavía.</p>
+    <a href="/productos/nuevo" class="btn btn--primary">Crear primer producto</a>
+  </div>
+<% } else { %>
+  <div class="card">
+    <div class="table-wrapper">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Nombre</th>
+            <th>Categoría</th>
+            <th>Precio</th>
+            <th>Stock</th>
+            <th>Actualizado</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% productos.forEach((p, i) => { %>
+            <tr>
+              <td class="text-muted"><%= i + 1 %></td>
+              <td>
+                <a href="/productos/<%= p.id %>" class="table__link"><%= p.nombre %></a>
+                <% if (p.descripcion) { %>
+                  <p class="table__sub"><%= p.descripcion.substring(0, 60) %><%= p.descripcion.length > 60 ? '…' : '' %></p>
+                <% } %>
+              </td>
+              <td><span class="badge"><%= p.categoria %></span></td>
+              <td class="text-right">$<%= p.precio.toLocaleString('es-MX', { minimumFractionDigits: 2 }) %></td>
+              <td class="text-center">
+                <span class="<%= p.cantidad === 0 ? 'stock stock--out' : p.cantidad < 5 ? 'stock stock--low' : 'stock stock--ok' %>">
+                  <%= p.cantidad %>
+                </span>
+              </td>
+              <td class="text-muted text-sm"><%= new Date(p.updatedAt).toLocaleDateString('es-MX') %></td>
+              <td>
+                <div class="actions">
+                  <a href="/productos/<%= p.id %>" class="btn btn--sm btn--ghost" title="Ver">👁</a>
+                  <a href="/productos/<%= p.id %>/editar" class="btn btn--sm btn--secondary" title="Editar">✏️</a>
+                  <form action="/productos/<%= p.id %>?_method=DELETE" method="POST"
+                        onsubmit="return confirm('¿Eliminar «<%= p.nombre %>»? Esta acción no se puede deshacer.')">
+                    <button type="submit" class="btn btn--sm btn--danger" title="Eliminar">🗑</button>
+                  </form>
+                </div>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+<% } %>

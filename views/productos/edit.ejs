@@ -1,0 +1,125 @@
+<%# views/productos/edit.ejs - Formulario de edición %>
+
+<div class="page-header">
+  <div>
+    <a href="/productos/<%= producto.id %>" class="breadcrumb">← Volver al Detalle</a>
+    <h1 class="page-title">Editar Producto</h1>
+    <p class="page-subtitle"><%= producto.nombre %></p>
+  </div>
+</div>
+
+<!-- Errores de validación -->
+<% if (locals.errores && errores.length > 0) { %>
+  <div class="alert alert--error">
+    <strong>Por favor corrige los siguientes errores:</strong>
+    <ul class="alert__list">
+      <% errores.forEach(e => { %><li><%= e %></li><% }) %>
+    </ul>
+  </div>
+<% } %>
+
+<div class="card card--form">
+  <!-- PUT via method-override -->
+  <form action="/productos/<%= producto.id %>?_method=PUT" method="POST" novalidate>
+
+    <div class="form-row">
+      <div class="form-group form-group--full">
+        <label for="nombre" class="form-label">Nombre <span class="required">*</span></label>
+        <input
+          type="text"
+          id="nombre"
+          name="nombre"
+          class="form-control"
+          value="<%= producto.nombre %>"
+          required
+          maxlength="100"
+        />
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group form-group--full">
+        <label for="descripcion" class="form-label">Descripción</label>
+        <textarea
+          id="descripcion"
+          name="descripcion"
+          class="form-control"
+          rows="3"
+          maxlength="500"
+        ><%= producto.descripcion || '' %></textarea>
+        <span class="form-hint">Máximo 500 caracteres</span>
+      </div>
+    </div>
+
+    <div class="form-row form-row--cols">
+      <!-- Precio -->
+      <div class="form-group">
+        <label for="precio" class="form-label">Precio <span class="required">*</span></label>
+        <div class="input-group">
+          <span class="input-group__prefix">$</span>
+          <input
+            type="number"
+            id="precio"
+            name="precio"
+            class="form-control"
+            value="<%= producto.precio %>"
+            min="0"
+            step="0.01"
+            required
+          />
+        </div>
+      </div>
+
+      <!-- Cantidad -->
+      <div class="form-group">
+        <label for="cantidad" class="form-label">Stock <span class="required">*</span></label>
+        <input
+          type="number"
+          id="cantidad"
+          name="cantidad"
+          class="form-control"
+          value="<%= producto.cantidad %>"
+          min="0"
+          step="1"
+          required
+        />
+      </div>
+
+      <!-- Categoría -->
+      <div class="form-group">
+        <label for="categoria" class="form-label">Categoría <span class="required">*</span></label>
+        <input
+          type="text"
+          id="categoria"
+          name="categoria"
+          class="form-control"
+          value="<%= producto.categoria %>"
+          list="categorias-list"
+          required
+          maxlength="50"
+        />
+        <datalist id="categorias-list">
+          <% (categorias || []).forEach(c => { %>
+            <option value="<%= c %>">
+          <% }) %>
+        </datalist>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <a href="/productos/<%= producto.id %>" class="btn btn--ghost">Cancelar</a>
+      <button type="submit" class="btn btn--primary">✅ Actualizar Producto</button>
+    </div>
+
+  </form>
+</div>
+
+<!-- Zona de peligro -->
+<div class="card card--danger">
+  <h3 class="card__title card__title--danger">⚠️ Zona de peligro</h3>
+  <p>Esta acción eliminará permanentemente el producto y no se puede deshacer.</p>
+  <form action="/productos/<%= producto.id %>?_method=DELETE" method="POST"
+        onsubmit="return confirm('¿Seguro que deseas eliminar «<%= producto.nombre %>»?')">
+    <button type="submit" class="btn btn--danger">🗑 Eliminar Producto</button>
+  </form>
+</div>

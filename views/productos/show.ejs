@@ -1,0 +1,63 @@
+<%# views/productos/show.ejs - Detalle de producto %>
+
+<div class="page-header">
+  <div>
+    <a href="/productos" class="breadcrumb">← Volver a Productos</a>
+    <h1 class="page-title"><%= producto.nombre %></h1>
+    <span class="badge badge--lg"><%= producto.categoria %></span>
+  </div>
+  <div class="actions">
+    <a href="/productos/<%= producto.id %>/editar" class="btn btn--secondary">✏️ Editar</a>
+    <form action="/productos/<%= producto.id %>?_method=DELETE" method="POST"
+          onsubmit="return confirm('¿Eliminar «<%= producto.nombre %>»?')">
+      <button type="submit" class="btn btn--danger">🗑 Eliminar</button>
+    </form>
+  </div>
+</div>
+
+<div class="detail-grid">
+  <!-- Datos del producto -->
+  <div class="card">
+    <h2 class="card__title">Información del Producto</h2>
+
+    <dl class="detail-list">
+      <dt>Descripción</dt>
+      <dd><%= producto.descripcion || 'Sin descripción' %></dd>
+
+      <dt>Precio unitario</dt>
+      <dd class="detail-list__price">
+        $<%= producto.precio.toLocaleString('es-MX', { minimumFractionDigits: 2 }) %>
+      </dd>
+
+      <dt>Stock disponible</dt>
+      <dd>
+        <span class="<%= producto.cantidad === 0 ? 'stock stock--out' : producto.cantidad < 5 ? 'stock stock--low' : 'stock stock--ok' %>">
+          <%= producto.cantidad %> unidades
+        </span>
+      </dd>
+
+      <dt>Categoría</dt>
+      <dd><span class="badge"><%= producto.categoria %></span></dd>
+
+      <dt>Valor en inventario</dt>
+      <dd class="detail-list__price">
+        $<%= (producto.precio * producto.cantidad).toLocaleString('es-MX', { minimumFractionDigits: 2 }) %>
+      </dd>
+    </dl>
+  </div>
+
+  <!-- Metadatos -->
+  <div class="card card--secondary">
+    <h2 class="card__title">Metadatos</h2>
+    <dl class="detail-list">
+      <dt>ID</dt>
+      <dd class="text-mono text-sm"><%= producto.id %></dd>
+
+      <dt>Creado</dt>
+      <dd><%= new Date(producto.createdAt).toLocaleString('es-MX') %></dd>
+
+      <dt>Última actualización</dt>
+      <dd><%= new Date(producto.updatedAt).toLocaleString('es-MX') %></dd>
+    </dl>
+  </div>
+</div>
